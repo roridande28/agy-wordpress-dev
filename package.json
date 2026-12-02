@@ -1,0 +1,41 @@
+{
+  "name": "agy-wordpress-dev",
+  "version": "1.0.0",
+  "description": "WordPress Client Development plugin & skill for Google Antigravity — Grill-Me feature discovery + dedicated Architect, Coder, and Tester subagents.",
+  "type": "module",
+  "bin": {
+    "agy-wordpress-dev": "./bin/install.mjs"
+  },
+  "files": [
+    "bin",
+    "wordpress-client-dev",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node ./bin/install.mjs --help"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "ai-skill",
+    "agent-skill",
+    "wordpress",
+    "woocommerce",
+    "gutenberg",
+    "wpcs"
+  ],
+  "author": "roridande28",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roridande28/agy-wordpress-dev.git"
+  },
+  "homepage": "https://github.com/roridande28/agy-wordpress-dev#readme",
+  "bugs": {
+    "url": "https://github.com/roridande28/agy-wordpress-dev/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
