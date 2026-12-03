@@ -1,18 +1,18 @@
 {
   "name": "wordpress-client-dev",
-  "displayName": "WordPress Client Development",
-  "version": "1.0.0",
+  "displayName": "WordPress Client Development (Token-Lean)",
+  "version": "1.1.0",
   "author": {
     "name": "roridande28",
     "url": "https://github.com/roridande28"
   },
   "repository": "https://github.com/roridande28/agy-wordpress-dev",
   "homepage": "https://github.com/roridande28/agy-wordpress-dev",
-  "description": "End-to-end WordPress client customization workflow: starts every feature with a Grill-Me discovery interview, then orchestrates dedicated Architect, Coder, and Tester subagents for upgrade-safe plugins, themes, Gutenberg blocks, and WooCommerce.",
+  "description": "Token-efficient WordPress workflow: persistent .agents/wp-context.md + Grill-Me interview, single-agent Lite Mode for landing pages/UI, and Architect -> Coder -> Tester subagents for complex plugins & WooCommerce.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Build a custom WordPress plugin feature for my client (grill me on requirements first)",
-    "Customize a WooCommerce checkout or product workflow safely without breaking updates",
-    "Create a custom Gutenberg block or child theme customization with full security & test checks"
+    "Buatkan landing page konversi tinggi untuk klien saya (Lite Mode hemat token)",
+    "Inisialisasi .agents/wp-context.md untuk project WordPress ini",
+    "Buat custom plugin / fitur checkout WooCommerce dengan pipeline Architect, Coder, Tester"
   ]
 }

@@ -1,64 +1,49 @@
-# agy-wordpress-dev
+# agy-wordpress-dev (Token-Lean Edition)
 
-**WordPress Client Development Plugin & Skill for [Google Antigravity](https://antigravity.google)** — built for agencies and freelance WordPress developers.
+**Token-Efficient WordPress Client Development Plugin & Skill for [Google Antigravity](https://antigravity.google)**.
 
-Every WordPress feature request automatically follows a strict **4-phase engineering pipeline** so client customizations stay upgrade-safe, secure, and tested:
+Dirancang agar **hemat 70–80% token** dibanding pipeline multi-agent biasa berkat **Persistent Project Context (`.agents/wp-context.md`)** dan **Adaptive Mode (Lite vs. Full)**:
 
-1. **Grill-Me Discovery Interview**: Scans the client repo first, then interviews you on plugin vs. child-theme placement, roles/capabilities, admin UX, caching, WooCommerce Block Checkout / HPOS gotchas, and uninstall data retention before writing code.
-2. **`wp-architect` (Architecture Blueprint + Approval Gate)**: Read-only Solutions Architect inspects active themes, plugins, and hooks, producing a complete technical spec and pausing for your approval.
-3. **`wp-coder` (WPCS Implementation)**: Implements the approved spec with `ABSPATH` guards, graceful dependency checks, `wp_unslash()` + input sanitization, late output escaping, nonces + `current_user_can()`, `$wpdb->prepare()`, conditional `wp_enqueue_scripts`, and WooCommerce HPOS CRUD APIs.
-4. **`wp-tester` (3-Layer QA, Security Audit & Auto-Fix Loop)**: Runs `php -l`, `phpcs`, a line-by-line WordPress security & lifecycle audit, and automated tests (`PHPUnit` / `WP_UnitTestCase` / `Jest` / `WP-CLI`), looping automatically with `wp-coder` until every check passes.
+1. **`.agents/wp-context.md` (Zero Re-Scan)**: Menyimpan stack klien (theme, builder/Gutenberg, warna/font, plugin aktif, path kerja) dalam 1 file tipis (~40 baris) sehingga AI tidak perlu scan ulang `wp-content/` di setiap chat baru.
+2. **Grill-Me Singkat (2–4 Pertanyaan)**: Mengunci kebutuhan sebelum coding tanpa membuang token.
+3. **Lite Mode (0 Subagent — Cepat & Hemat Token)**: Untuk **Landing Page**, section UI, CSS/styling, page template, atau shortcode ringan — dikerjakan langsung dalam 1 percakapan tanpa spawn subagent.
+4. **Full Pipeline (`wp-architect` -> `wp-coder` -> `wp-tester`)**: Hanya diaktifkan untuk fitur kompleks berisiko tinggi (custom plugin besar, checkout/order WooCommerce HPOS, custom DB `dbDelta`, REST API/auth).
 
 ---
 
 ## Quick Install (`npx` / `npm`)
 
-### Install directly from GitHub (works immediately)
-
 ```bash
-# Install globally for all projects in Google Antigravity
+# Install global di Google Antigravity (~/.gemini/config/plugins/wordpress-client-dev)
 npx github:roridande28/agy-wordpress-dev
 
-# Or install into the current WordPress project workspace (.agents/plugins/)
+# Atau install khusus di workspace project WordPress saat ini (./.agents/plugins/)
 npx github:roridande28/agy-wordpress-dev --workspace
-```
 
-### Install from npm (if published to npm registry)
-
-```bash
-npx agy-wordpress-dev
-# or project-scoped:
-npx agy-wordpress-dev --workspace
-```
-
-### Uninstall
-
-```bash
+# Uninstall
 npx github:roridande28/agy-wordpress-dev --uninstall
-# or remove from current workspace:
-npx github:roridande28/agy-wordpress-dev --workspace --uninstall
 ```
 
 ---
 
-## What Gets Installed
+## Struktur Bundle
 
 ```text
 wordpress-client-dev/
-├── plugin.json                              # Antigravity plugin manifest
-├── assets/logo.svg                          # Plugin icon
-├── rules/AGENTS.md                          # Auto-activates workflow on WordPress tasks
+├── plugin.json                              # Manifest v1.1.0
+├── rules/AGENTS.md                          # Router tipis (5 baris)
 ├── agents/
-│   ├── wp-architect.md                      # Read-only WordPress Solutions Architect
-│   ├── wp-coder.md                          # Senior WordPress & WooCommerce Developer
-│   └── wp-tester.md                         # WordPress QA Engineer & Security Auditor
+│   ├── wp-architect.md                      # Lean Solutions Architect (Full Mode)
+│   ├── wp-coder.md                          # Lean WP & WooCommerce Developer (Full Mode)
+│   └── wp-tester.md                         # Lean QA & Security Auditor (Full Mode)
 └── skills/
     └── wordpress-dev/
-        ├── SKILL.md                         # 4-Phase Coordinator Runbook
+        ├── SKILL.md                         # Smart Router: wp-context + Grill-Me + Lite/Full Mode
         └── references/
-            ├── grill-me-checklist.md        # Client discovery question bank
-            ├── architecture-blueprint.md    # Blueprint spec contract
-            └── security-and-testing.md      # WPCS, security & HPOS verification protocol
+            ├── wp-context-template.md       # Template .agents/wp-context.md (~40 baris)
+            ├── grill-me-checklist.md        # Pertanyaan inti plugin/WooCommerce
+            ├── architecture-blueprint.md    # Kontrak blueprint ringkas
+            └── security-and-testing.md      # Aturan keamanan WPCS & HPOS
 ```
 
 ---
