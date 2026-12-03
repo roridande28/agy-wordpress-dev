@@ -1,6 +1,6 @@
 {
   "name": "agy-wordpress-dev",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Token-lean WordPress Client Development plugin & skill for Google Antigravity — persistent wp-context.md, Grill-Me discovery, Lite Mode for landing pages/UI, and Architect/Coder/Tester subagents for complex plugins.",
   "type": "module",
   "bin": {

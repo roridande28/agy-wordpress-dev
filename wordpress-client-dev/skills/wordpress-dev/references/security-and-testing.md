@@ -1,19 +1,19 @@
-# Security & Testing Rules (Untuk `wp-coder` & `wp-tester`)
+# Security & Testing Rules (For `wp-coder` & `wp-tester`)
 
-## Standar Wajib
-1. **Isolasi & Guard**: Awali file PHP dengan `defined( 'ABSPATH' ) || exit;`. Jangan edit WP core, parent theme, atau plugin pihak ketiga. Cek `class_exists`/`function_exists` sebelum panggil API WooCommerce/ACF.
-2. **Sanitize Early, Escape Late**: `wp_unslash()` sebelum `sanitize_text_field()`, `absint()`, `wp_kses_post()`. Escape tepat saat output (`esc_html`, `esc_attr`, `esc_url`, `wp_json_encode`).
-3. **CSRF & Akses**: Wajib cek nonce + `current_user_can()` di setiap form, `save_post` (cek `DOING_AUTOSAVE` & revision), dan AJAX; wajib isi `permission_callback` di `register_rest_route()`.
-4. **DB & Performa**: Gunakan `$wpdb->prepare()`. Hindari `posts_per_page => -1`, `session_start()`, dan `flush_rewrite_rules()` di luar activation hook. Enqueue CSS/JS hanya di halaman yang membutuhkan.
-5. **WooCommerce HPOS**: Deklarasikan kompatibilitas `custom_order_tables` dan gunakan `$order = wc_get_order(); $order->get_meta() / update_meta_data() / save()`.
+## Mandatory Standards
+1. **Isolation & Guards**: Start executable PHP files with `defined( 'ABSPATH' ) || exit;`. Never edit WP core, parent themes, or third-party plugins. Guard WooCommerce/ACF calls with `class_exists`/`function_exists`.
+2. **Sanitize Early, Escape Late**: Call `wp_unslash()` before `sanitize_text_field()`, `absint()`, or `wp_kses_post()`. Escape at the exact point of output (`esc_html`, `esc_attr`, `esc_url`, `wp_json_encode`).
+3. **CSRF & Authorization**: Verify both a valid nonce and `current_user_can()` on every form, `save_post` (check `DOING_AUTOSAVE` & revisions), and AJAX handler; always define `permission_callback` on `register_rest_route()`.
+4. **DB & Performance**: Use `$wpdb->prepare()`. Avoid `posts_per_page => -1`, `session_start()`, and `flush_rewrite_rules()` outside activation/deactivation hooks. Enqueue CSS/JS conditionally.
+5. **WooCommerce HPOS**: Declare `custom_order_tables` compatibility and use `$order = wc_get_order(); $order->get_meta() / update_meta_data() / save()`.
 
-## Protokol `wp-tester`
-1. **Static**: Jalankan `php -l` (dan `phpcs` / `npm run build` jika tersedia).
-2. **Audit**: Cek setiap file yang diubah terhadap 5 standar wajib di atas.
-3. **Test**: Jalankan/tulis unit test fokus pada logika inti & penolakan akses/nonce jika PHP/PHPUnit tersedia.
-4. **Output Akhir Wajib**:
+## `wp-tester` Protocol
+1. **Static**: Run `php -l` on touched PHP files (plus `phpcs` / `npm run build` if available).
+2. **Audit**: Check every touched production file against the 5 mandatory standards above.
+3. **Tests**: Run or create focused unit tests in `tests/` covering core logic and auth/nonce rejection when a PHP/JS test runner is available.
+4. **Required Final Output**:
    ```markdown
    STATUS: PASS | FAIL
    Findings:
-   - [SEVERITY] `file:line` — masalah & instruksi perbaikan singkat
+   - [SEVERITY] `file:line` — issue & concise fix instruction
    ```

@@ -1,7 +1,7 @@
 {
   "name": "wordpress-client-dev",
   "displayName": "WordPress Client Development (Token-Lean)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "roridande28",
     "url": "https://github.com/roridande28"
@@ -11,8 +11,8 @@
   "description": "Token-efficient WordPress workflow: persistent .agents/wp-context.md + Grill-Me interview, single-agent Lite Mode for landing pages/UI, and Architect -> Coder -> Tester subagents for complex plugins & WooCommerce.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Buatkan landing page konversi tinggi untuk klien saya (Lite Mode hemat token)",
-    "Inisialisasi .agents/wp-context.md untuk project WordPress ini",
-    "Buat custom plugin / fitur checkout WooCommerce dengan pipeline Architect, Coder, Tester"
+    "Build a high-converting WordPress landing page for my client (token-lean Lite Mode)",
+    "Initialize .agents/wp-context.md for this WordPress project",
+    "Build a custom plugin or WooCommerce feature using the Architect, Coder, and Tester pipeline"
   ]
 }

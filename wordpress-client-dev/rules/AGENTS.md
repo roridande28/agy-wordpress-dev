@@ -1,7 +1,7 @@
 # WordPress Routing (Token-Lean)
 
-Saat mengerjakan fitur/halaman WordPress atau berada di workspace WordPress (`wp-content/`, `functions.php`, `theme.json`, plugin PHP):
-1. Muat skill `wordpress-dev` terlebih dahulu.
-2. Baca `.agents/wp-context.md` jika ada (jangan scan ulang seluruh `wp-content/`).
-3. Selalu tanya kebutuhan dengan **Grill-Me singkat** (`ask_question`) sebelum coding, lalu pilih **Lite Mode** (tanpa subagent, untuk landing page/UI/tweak) atau **Full Mode** (Architect -> Coder -> Tester, khusus fitur backend/WooCommerce kompleks).
-4. Jangan pernah mengedit WordPress core, parent theme, atau plugin pihak ketiga secara langsung.
+When building or customizing a WordPress site/feature or working inside a WordPress workspace (`wp-content/`, `functions.php`, `theme.json`, plugin PHP files):
+1. Load the `wordpress-dev` skill first.
+2. Read `.agents/wp-context.md` if present instead of re-scanning all of `wp-content/`.
+3. Always start with a brief **Grill-Me** discovery (`ask_question`) before coding, then route to **Lite Mode** (0 subagents, for landing pages/UI/minor tweaks) or **Full Mode** (`wp-architect` -> `wp-coder` -> `wp-tester`, reserved for complex backend/WooCommerce features).
+4. Never edit WordPress core, parent themes, or third-party plugins directly.
